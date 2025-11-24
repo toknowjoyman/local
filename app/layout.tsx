@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Protest Finder - Find Nearby Protests & Activism Opportunities",
-  description: "Discover protests near you and explore alternative ways to channel your activism energy",
+  title: "Activism Action Hub - Channel Your Energy Into Meaningful Action",
+  description: "Find local opportunities to donate, volunteer, organize, and make a difference. 50+ actions across 10 categories, from quick wins to ongoing commitments.",
 };
 
 export default function RootLayout({

@@ -1,45 +1,91 @@
-# Protest Finder
+# Activism Action Hub
 
-A web application that helps activists find nearby protests and discover alternative ways to channel their activism energy.
+A web application that helps people channel their activation energy into meaningful action. Find local opportunities to donate, volunteer, organize, and make a difference in your community.
 
-## Features
+## 🎯 Core Concept
 
-### 📍 Nearby Protests
-- Location-based protest finder using browser geolocation
-- Distance calculation to show how far protests are from your location
-- Filter by ongoing vs. upcoming events
-- Detailed information including date, time, location, organizer, and expected attendance
-- Categorized by cause (climate, healthcare, labor rights, etc.)
+**Got activation energy? Use it.** This app provides 50+ concrete actions across 10 categories, from 5-minute quick wins to ongoing commitments. Whether you want to donate to a food bank, volunteer at an animal shelter, plant trees, or sign petitions, there's an action that fits your available time and energy.
 
-### 📅 Calendar View
-- Timeline of upcoming protests organized by week
-- Easy planning for future activism opportunities
-- Visual calendar cards with key event details
+## ✨ Key Features
 
-### 💡 Alternative Activism
-Six categories of activism for when you can't attend protests:
+### ⚡ Quick Wins Tab
+Actions you can complete in under 15 minutes:
+- Sign online petitions
+- Join bone marrow registry
+- Contact elected representatives
+- Donate to bail funds
+- Join mutual aid networks
+- More instant-impact actions
 
-1. **Digital Activism** - Online petitions, social media campaigns, email advocacy
-2. **Community Organizing** - Mutual aid, volunteering, grassroots organizing
-3. **Educational Activism** - Workshops, reading groups, skill-sharing
-4. **Financial Activism** - Donations, boycotts, ethical consumption
-5. **Creative Activism** - Art, writing, music, and cultural resistance
-6. **Political Engagement** - Voter registration, lobbying, running for office
+### 🎯 All Actions Tab
+Comprehensive action browser with smart filtering:
+- **10 Categories**: Donation, Volunteer, Environmental, Community, Political, Educational, Health, Financial, Creative, Digital
+- **Time Filters**: Quick (<15min), Short (1-3hrs), Medium (half day), Ongoing
+- **Location-Based**: Uses geolocation to show nearby opportunities and distances
+- **Detailed Action Cards**: Complete info including contact details, what to expect, what to bring, requirements
 
-Each category includes:
-- Specific action examples
-- Time commitment indicators
-- Impact level (individual, local, national, global)
-- Resource links
+## 📊 Action Categories
 
-## Tech Stack
+### 🎁 Donations
+- **Food Banks** (permanent & seasonal)
+- **Clothing Bins**
+- **Blood Donation**
+- **School Supplies**
+
+### 🤝 Volunteer Opportunities
+- **Soup Kitchens** - Serve meals to unhoused community
+- **Animal Shelters** - Walk dogs, socialize cats
+- **Habitat for Humanity** - Build affordable housing
+- **Literacy Tutoring** - Help adults learn to read
+- **Senior Visits** - Combat isolation, bring joy
+
+### 🌱 Environmental Actions
+- **Beach Cleanups** - Remove plastic, protect marine life
+- **Tree Planting** - Urban forestry, carbon sequestration
+- **Community Gardens** - Grow food for food banks
+
+### 🏘️ Community Support
+- **Mutual Aid Networks** - Share resources with neighbors
+- **Tool Libraries** - Borrow instead of buying
+- **Language Exchange** - Cultural connection
+
+### 🗳️ Political Engagement
+- **Voter Registration** - Democracy access
+- **Phone Banking** - Contact voters
+- **City Council** - Public comment, local advocacy
+
+### 📚 Educational Activism
+- **Know Your Rights** - Legal education workshops
+- **Youth Mentorship** - Support next generation
+
+### ❤️ Health & Wellness
+- **Blood Drives** - Save lives
+- **Bone Marrow Registry** - Cancer patient matching
+- **Support Groups** - Peer mental health support
+
+### 💰 Financial Support
+- **Bail Funds** - End cash bail inequality
+- **Community Fridges** - Free food for anyone
+
+### 🎨 Creative Activism
+- **Murals** - Public art, neighborhood stories
+- **Protest Art** - Signs, graphics, materials
+- **Zines** - DIY publishing
+
+### 💻 Digital Activism
+- **Petitions** - Online signatures
+- **Contact Reps** - Email, call legislators
+- **Social Amplification** - Share educational content
+
+## 🛠️ Tech Stack
 
 - **Next.js 15** - React framework with App Router
-- **TypeScript** - Type safety and better developer experience
-- **Tailwind CSS** - Responsive, mobile-first styling
-- **Geolocation API** - Browser-based location detection
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Responsive styling
+- **Geolocation API** - Distance calculation
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -51,7 +97,7 @@ Each category includes:
 1. Clone the repository
 ```bash
 git clone <repository-url>
-cd protest-finder
+cd activism-action-hub
 ```
 
 2. Install dependencies
@@ -73,130 +119,144 @@ npm run build
 npm start
 ```
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 ├── app/
-│   ├── globals.css          # Global styles and Tailwind directives
+│   ├── globals.css          # Global styles
 │   ├── layout.tsx           # Root layout with metadata
-│   └── page.tsx             # Main page with tab navigation
+│   └── page.tsx             # Main page with tabs
 ├── components/
-│   ├── ProtestCard.tsx      # Individual protest display card
-│   ├── ProtestList.tsx      # Protest finder with filtering
-│   ├── CalendarView.tsx     # Calendar view of upcoming events
-│   └── ActivismSuggestions.tsx  # Alternative activism suggestions
+│   ├── ActionCard.tsx       # Individual action display
+│   ├── ActionList.tsx       # All actions with filtering
+│   └── QuickActions.tsx     # Quick win actions
 ├── lib/
-│   ├── mockData.ts          # Sample protest and activism data
-│   └── utils.ts             # Helper functions (distance calc, date formatting)
+│   ├── activismData.ts      # 50+ sample actions
+│   └── utils.ts             # Helper functions
 └── types/
-    └── index.ts             # TypeScript type definitions
+    └── index.ts             # TypeScript definitions
 ```
 
-## Data Structure
+## 🎨 Key Components
 
-### Protest Object
-```typescript
-interface Protest {
-  id: string;
-  title: string;
-  description: string;
-  date: Date;
-  location: {
-    address: string;
-    city: string;
-    state: string;
-    zipCode: string;
-    coordinates: { lat: number; lng: number };
-  };
-  organizer: string;
-  cause: string[];
-  estimatedAttendance?: number;
-  isOngoing: boolean;
-}
-```
+### ActionCard
+Displays complete action information:
+- Title, description, category
+- Location with distance
+- Contact info (website, phone, email)
+- What to expect/bring
+- Requirements
+- Tags for filtering
+- Quick action buttons
 
-### Activism Suggestion Object
-```typescript
-interface ActivismSuggestion {
-  id: string;
-  title: string;
-  description: string;
-  category: 'digital' | 'community' | 'educational' | 'financial' | 'creative' | 'political';
-  timeCommitment: 'low' | 'medium' | 'high';
-  impact: 'individual' | 'local' | 'national' | 'global';
-  examples: string[];
-  resources?: string[];
-}
-```
+### ActionList
+Browse all actions with:
+- Category filtering (10 categories)
+- Time commitment filtering
+- Quick actions toggle
+- Location-based sorting
+- Result count
 
-## Customization
+### QuickActions
+Curated dashboard of:
+- Immediate-impact actions
+- Under 15 minutes
+- Direct action links
+- Pro tips for maximizing impact
+
+## 🔧 Customization
 
 ### Adding Real Data
 
-Currently, the app uses mock data from `lib/mockData.ts`. To connect to real data sources:
+Currently uses mock data from `lib/activismData.ts`. To integrate real sources:
 
-1. **API Integration Options:**
-   - Create API routes in `app/api/` to fetch from external protest/event databases
-   - Use services like Mobilize, Action Network, or community-maintained databases
-   - Integrate with social media APIs for real-time event discovery
+1. **Connect to APIs:**
+   - VolunteerMatch API
+   - Idealist.org
+   - JustServe
+   - Local food bank networks
+   - Community calendars
 
-2. **Replace Mock Data:**
-   - Update `components/ProtestList.tsx` to fetch from your API
-   - Modify `lib/mockData.ts` or create new data fetching utilities
+2. **Build Backend:**
+   - Create API routes in `app/api/`
+   - Aggregate from multiple sources
+   - Add caching layer
+   - Enable user submissions
+
+3. **Database Integration:**
+   - Store actions in database
+   - Enable CRUD operations
+   - Add moderation workflow
+   - Track user engagement
 
 ### Styling
 
-The app uses Tailwind CSS with dark mode support. Customize colors and styles in:
-- `tailwind.config.ts` - Theme configuration
-- `app/globals.css` - Global styles and CSS variables
+Customize appearance in:
+- `tailwind.config.ts` - Theme colors, fonts
+- `app/globals.css` - Global styles, dark mode
+- Component files - Individual component styling
 
-## Future Enhancements
+## 🚀 Future Enhancements
 
-- **User Authentication**: Save favorite protests, RSVP to events
-- **Map Integration**: Interactive maps showing protest locations
-- **User Submissions**: Community-sourced protest submissions
-- **Notifications**: Alerts for protests near you
-- **Social Sharing**: Share protests on social media
-- **Multilingual Support**: Internationalization for global use
-- **Mobile App**: Native mobile applications (React Native/Flutter)
-- **Search & Advanced Filtering**: Search by keyword, cause, location
-- **Calendar Integration**: Export events to Google Calendar, iCal
-- **Safety Resources**: Know-your-rights info, legal support contacts
+### User Features
+- [ ] Authentication & user profiles
+- [ ] Save favorite actions
+- [ ] Track completed actions
+- [ ] Impact dashboard
+- [ ] Share achievements
+- [ ] Build streaks
 
-## Contributing
+### Discovery
+- [ ] Interactive map view
+- [ ] Advanced search
+- [ ] Personalized recommendations
+- [ ] Calendar integration
+- [ ] Push notifications
+- [ ] Email digests
 
-This is a demo/template project. Feel free to fork and customize for your community's needs.
+### Social
+- [ ] User reviews & ratings
+- [ ] Photo uploads from actions
+- [ ] Team/group organizing
+- [ ] Challenge friends
+- [ ] Leaderboards
 
-### Ideas for Contribution:
-- Connect to real event data sources
-- Add more activism categories and resources
-- Improve accessibility features
+### Organization Tools
+- [ ] Submit new actions
+- [ ] Manage organization profile
+- [ ] Track volunteers
+- [ ] Event analytics
+- [ ] Messaging system
+
+## 💡 Usage Philosophy
+
+This app embraces the concept of **"activation energy"** - that burst of motivation to make a difference. The design helps users:
+
+1. **Match energy to action** - Filter by time available
+2. **Reduce friction** - Quick actions have direct links
+3. **Build momentum** - Start small, grow bigger
+4. **Stay local** - See nearby opportunities first
+5. **Find your fit** - 10 diverse categories
+
+## 🤝 Contributing
+
+This is an open-source template for community organizing. Ideas for contribution:
+
+- Add more action categories
+- Connect to real APIs
+- Improve accessibility
 - Add translations
-- Create mobile-responsive improvements
+- Create mobile app version
+- Build impact tracking
 
-## Safety & Legal
+## 📜 License
 
-**Important Reminders:**
-- Always protest peacefully and legally
-- Know your rights before attending protests
-- Bring necessary supplies (water, phone, ID)
-- Stay aware of your surroundings
-- Consider bringing a buddy
-- Document what you witness safely
+MIT License - Use this project to organize your community!
 
-**Resources:**
-- [ACLU - Know Your Rights](https://www.aclu.org/know-your-rights/protesters-rights/)
-- [National Lawyers Guild - Legal Observer Program](https://www.nlg.org/)
-- [Electronic Frontier Foundation - Digital Security](https://www.eff.org/issues/protests)
+## 🙏 Acknowledgments
 
-## License
-
-MIT License - Feel free to use this project for your community organizing needs.
-
-## Acknowledgments
-
-Built to empower activists and help people find meaningful ways to engage in their communities and causes they care about.
+Built to empower activists and help people turn their energy into action. Every small action contributes to collective change.
 
 ---
 
-**Note**: This is a demonstration app with sample data. For production use, integrate with real event databases and implement proper security, authentication, and moderation features.
+**Note**: This is a demonstration app with sample data. For production use, integrate with real volunteer databases, community resources, and organizational APIs.
